@@ -1,0 +1,49 @@
+{% extends "store/base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Your cart</h1>
+{% if items %}
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead>
+      <tr><th>Book</th><th>Price</th><th style="width:170px">Quantity</th><th>Total</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.book.title }}<div class="small text-muted">{{ item.book.author }}</div></td>
+        <td>KES {{ item.book.price|floatformat:0 }}</td>
+        <td>
+          <form method="post" action="{% url 'store:cart_update' item.book.id %}" class="d-flex gap-1">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="1"
+                   max="{{ item.book.stock }}" class="form-control form-control-sm">
+            <button class="btn btn-sm btn-outline-dark">Update</button>
+          </form>
+        </td>
+        <td>KES {{ item.line_total|floatformat:0 }}</td>
+        <td>
+          <form method="post" action="{% url 'store:cart_remove' item.book.id %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-link text-danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <a href="{% url 'store:book_list' %}" class="btn btn-outline-secondary">Continue shopping</a>
+  <div class="text-end">
+    <p class="mb-1">Subtotal: <strong>KES {{ subtotal|floatformat:0 }}</strong></p>
+    <p class="small text-muted mb-2">Delivery fee added at checkout (free within Nairobi).</p>
+    <a href="{% url 'store:checkout' %}" class="btn btn-success">Proceed to checkout</a>
+  </div>
+</div>
+{% else %}
+  <p class="text-muted">Your cart is empty.</p>
+  <a href="{% url 'store:book_list' %}" class="btn btn-success">Browse books</a>
+{% endif %}
+{% endblock %}

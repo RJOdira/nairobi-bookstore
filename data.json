@@ -1,0 +1,48 @@
+[
+{
+  "model": "store.book",
+  "pk": 1,
+  "fields": {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "description": "Morgan Housel argues that doing well with money has little to do with how smart you are and a lot to do with how you behave. Through short, real-life stories, he shows how ego, fear, luck and patience shape our financial decisions, and why ordinary people who save consistently and stay calm often end up wealthier than high earners. It's warm, easy to read and full of lessons you'll remember long after the last page.",
+    "price": "500.00",
+    "cover": "covers/The_Pychology_of_Money.png",
+    "stock": 20,
+    "is_available": true,
+    "created_at": "2026-10-31T09:34:43.816Z"
+  }
+},
+{
+  "model": "store.book",
+  "pk": 2,
+  "fields": {
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert Kiyosaki",
+    "description": "Two dads, two ways of thinking about money. Kiyosaki explains why the rich buy assets while everyone else buys liabilities, and how to start building financial freedom. A simple, practical classic on money mindset.",
+    "price": "500.00",
+    "cover": "covers/Rich_Dad_Poor_Dad_Cover.png",
+    "stock": 7,
+    "is_available": true,
+    "created_at": "2026-10-31T14:40:07.736Z"
+  }
+},
+{
+  "model": "store.deliveryzone",
+  "pk": 1,
+  "fields": {
+    "name": "Nairobi",
+    "fee": "0.00",
+    "is_active": true
+  }
+},
+{
+  "model": "store.deliveryzone",
+  "pk": 2,
+  "fields": {
+    "name": "Outside Nairobi",
+    "fee": "200.00",
+    "is_active": true
+  }
+}
+]

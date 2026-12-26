@@ -1,0 +1,60 @@
+{% extends "store/base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+  <div class="card card-body shadow-sm mb-4">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <h1 class="h4 mb-0">Order {{ order.order_number }}</h1>
+      <span class="badge align-self-center
+        {% if order.status == 'PENDING' %}bg-warning text-dark{% elif order.status == 'CANCELLED' %}bg-danger{% else %}bg-success{% endif %}">
+        {{ order.get_status_display }}
+      </span>
+    </div>
+    <p class="text-muted small mb-3">Placed {{ order.created_at|date:"j M Y, H:i" }}</p>
+
+    <table class="table table-sm mb-2">
+      {% for item in order.items.all %}
+      <tr><td>{{ item.book.title }} &times; {{ item.quantity }}</td>
+          <td class="text-end">KES {{ item.line_total|floatformat:0 }}</td></tr>
+      {% endfor %}
+      <tr><td>Delivery ({{ order.delivery_zone.name }})</td>
+          <td class="text-end">KES {{ order.delivery_fee|floatformat:0 }}</td></tr>
+      <tr class="fw-bold"><td>Total</td>
+          <td class="text-end">KES {{ order.total|floatformat:0 }}</td></tr>
+    </table>
+
+    <p class="small mb-0"><strong>Deliver to:</strong> {{ order.customer_name }}, {{ order.phone }}<br>
+      {{ order.delivery_address|linebreaksbr }}</p>
+  </div>
+
+  {% if order.status == "PENDING" %}
+  <div class="card card-body shadow-sm">
+    <h2 class="h5">Pay with M-Pesa</h2>
+    {% if order.mpesa_code %}
+      <p class="mb-0">We received your M-Pesa code <strong>{{ order.mpesa_code }}</strong>.
+        Your payment will be confirmed and your books dispatched.</p>
+    {% else %}
+      <ol class="mb-3">
+        <li>Go to <strong>M-Pesa &rarr; Lipa na M-Pesa &rarr; Pay Bill</strong></li>
+        <li>Business number: <strong>{{ paybill }}</strong></li>
+        <li>Account number: <strong>{{ account }}</strong></li>
+        <li>Amount: <strong>KES {{ order.total|floatformat:0 }}</strong></li>
+        <li>Enter the confirmation code from the M-Pesa SMS below</li>
+      </ol>
+      <form method="post" class="d-flex gap-2" novalidate>
+        {% csrf_token %}
+        {{ code_form.mpesa_code }}
+        <button class="btn btn-success">Submit</button>
+      </form>
+      {% for error in code_form.mpesa_code.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+</div>
+{% endblock %}

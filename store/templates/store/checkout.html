@@ -1,0 +1,40 @@
+{% extends "store/base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Checkout</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post" class="card card-body shadow-sm" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+          {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <p class="small text-muted">You'll pay by M-Pesa Paybill on the next page.</p>
+      <button class="btn btn-success btn-lg w-100">Place order</button>
+    </form>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-body shadow-sm">
+      <h2 class="h5">Order summary</h2>
+      <ul class="list-unstyled mb-3">
+      {% for item in items %}
+        <li class="d-flex justify-content-between py-1">
+          <span>{{ item.book.title }} &times; {{ item.quantity }}</span>
+          <span>KES {{ item.line_total|floatformat:0 }}</span>
+        </li>
+      {% endfor %}
+      </ul>
+      <div class="d-flex justify-content-between border-top pt-2">
+        <strong>Subtotal</strong><strong>KES {{ subtotal|floatformat:0 }}</strong>
+      </div>
+      <p class="small text-muted mt-2 mb-0">Delivery is free within Nairobi. The fee for other areas is shown in the delivery list and added to your total.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
